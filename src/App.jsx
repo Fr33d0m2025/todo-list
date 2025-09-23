@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import './App.css'
+import React, { useState } from 'react'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 
 function App() {
   const [todoList, setTodoList] = useState([])
@@ -11,10 +11,11 @@ function App() {
   }
 
   const addTask = (e) => {
-      if ((e.key === 'Enter' || e.type === 'click') && currentText !== "") {
-        setTodoList(prev => [...prev, currentText])
-      }
-    
+    if ((e.key === 'Enter' || e.type === 'click') && currentText !== "") {
+      setTodoList(prev => [...prev, currentText])
+      setCurrentText('')
+    }
+
   }
 
   const deleteTask = (i) => {
@@ -26,20 +27,50 @@ function App() {
   }
 
   return (
-    <div id='container'>
-      <input type="text"
-        onChange={updateCurrentText}
-        onKeyDown={addTask}
-      />
+    <div className='container'>
+      <div className="row g-1 my-3">
+        <div className="col-9">
+          <input type="text"
+            className='form-control'
+            onChange={updateCurrentText}
+            onKeyDown={addTask}
+            value={currentText}
+          />
+        </div>
 
-      <button onClick={addTask}>Add Task</button>
-      <button onClick={deleteAll}>X</button>
-      <div id='todo-list'>
+        <div className="col-2">
+          <button className='w-100 btn btn-success'
+            onClick={addTask}>
+            Add Task
+          </button>
+        </div>
+
+        <div className="col-1">
+          <button
+            className='w-100 btn btn-danger'
+            onClick={deleteAll}>
+            X
+          </button>
+        </div>
+      </div>
+
+      <div className='row g-1'>
         {todoList.map((e, i) => (
-          <div key={i}>
-            <span>{e}</span>
-            <button onClick={() => deleteTask(i)}>X</button>
-          </div>
+          <React.Fragment key={i}>
+            <div className="col-11">
+              <span className='form-control'>
+                {e}
+              </span>
+            </div>
+
+            <div className="col-1">
+              <button
+              className='w-100 btn btn-danger'
+                onClick={() => deleteTask(i)}>
+                X
+              </button>
+            </div>
+          </React.Fragment>
         ))}
       </div>
     </div>
